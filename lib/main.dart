@@ -43,6 +43,10 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
         _expression = '';
         _result = '';
         _accumulator = '';
+      } else if (value == '⌫') {
+        if (_expression.isNotEmpty) {
+          _expression = _expression.substring(0, _expression.length - 1);
+        }
       } else if (value == '=') {
         try {
           final exp = Expression.parse(_expression.replaceAll('×', '*').replaceAll('÷', '/'));
@@ -173,6 +177,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                   children: [
                     _buildButton('0'),
                     _buildButton('C', color: Colors.red[200], textColor: Colors.red[900]),
+                    _buildButton('⌫', color: Colors.orange[200], textColor: Colors.orange[900]),
                     _buildButton('=', color: Colors.green[200], textColor: Colors.green[900]),
                     _buildButton('+', color: Colors.blueGrey[200], textColor: Colors.blue[900]),
                   ],
